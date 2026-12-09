@@ -1,1 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
 
+    <record id="action_report_stock_card" model="ir.actions.report">
+        <field name="name">Stock Card</field>
+        <field name="model">obs.stock.card.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">obs_stock_card.report_stock_card_document</field>
+        <field name="print_report_name">'Stock Card'</field>
+    </record>
+
+    <template id="report_stock_card_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Stock Card</h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <div>
+                                    <strong>From:</strong>
+                                    <span t-field="o.date_from"/>
+                                </div>
+                                <div>
+                                    <strong>To:</strong>
+                                    <span t-field="o.date_to"/>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div>
+                                    <strong>Location:</strong>
+                                    <span t-esc="o.location_id.display_name or 'All locations'"/>
+                                </div>
+                                <div>
+                                    <strong>Partner:</strong>
+                                    <span t-esc="o.partner_id.display_name or 'All partners'"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Product</th>
+                                    <th>Reference</th>
+                                    <th>Source Doc</th>
+                                    <th>Partner</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th class="text-end">In</th>
+                                    <th class="text-end">Out</th>
+                                    <th class="text-end">Balance</th>
+                                    <th>Unit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-if="not o.line_ids">
+                                    <td colspan="11">No stock movements found for this selection.</td>
+                                </tr>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td>
+                                        <span t-field="line.date"
+                                              t-options='{"widget": "date"}'/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.product_id"/>
+                                    </td>
+                                    <td>
+                                        <t t-if="line.line_type == 'opening'">Opening balance</t>
+                                        <t t-else="">
+                                            <span t-field="line.reference"/>
+                                        </t>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.origin"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.partner_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.location_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.location_dest_id"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="line.qty_in"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="line.qty_out"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="line.balance"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.uom_id"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p class="text-muted">
+                            Opening balance rows are marked "Opening balance" in the Reference
+                            column. Only validated (done) stock movements are counted.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
