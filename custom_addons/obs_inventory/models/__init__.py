@@ -1,3 +1,2 @@
 # -*- coding: utf-8 -*-
-from . import stock_card_wizard
-from . import stock_card_line
+from . import inventory_item

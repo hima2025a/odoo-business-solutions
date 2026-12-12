@@ -1,30 +1,27 @@
 # -*- coding: utf-8 -*-
 {
-    'name': 'OBS Stock Card',
+    'name': 'OBS Inventory',
     'version': '1.0.0',
     'category': 'Inventory/Inventory',
-    'summary': 'Item card (stock card) report built on real stock moves',
+    'summary': 'Inventory item model with its own list and form views',
     'description': """
-OBS Stock Card
-==============
-Adds a Stock Card report to Inventory > Reporting.
+OBS Inventory
+=============
+A simple inventory item model (obs.inventory.item) with its own list and form
+views and its own OBS Inventory menu, in Arabic.
 
-For each product it shows the opening balance, every done stock movement in a
-date range (receipt, delivery, internal transfer, inventory adjustment), the
-running balance, the source document (sale order, purchase order, transfer)
-and the partner. It can be filtered by location and by customer/vendor and
-printed as a PDF.
+Fields: name, code, purchase price, sale price, available quantity, active.
 
-Built on stock.move.line, so it reads the same movements Odoo itself posts.
+This is a standalone model. For the stock card report built on the standard
+Inventory and Sales apps, see the OBS Stock Card module.
 """,
     'author': 'Odoo Business Solutions',
     'license': 'LGPL-3',
-    'depends': ['stock', 'sale_stock'],
+    'depends': ['base'],
     'data': [
         'security/ir.model.access.csv',
-        'views/stock_card_views.xml',
-        'report/stock_card_report.xml',
+        'views/inventory_item_views.xml',
     ],
     'installable': True,
-    'application': False,
+    'application': True,
 }

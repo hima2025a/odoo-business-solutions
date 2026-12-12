@@ -1,3 +1,2 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_obs_stock_card_wizard_user,obs.stock.card.wizard user,model_obs_stock_card_wizard,stock.group_stock_user,1,1,1,1
-access_obs_stock_card_line_user,obs.stock.card.line user,model_obs_stock_card_line,stock.group_stock_user,1,1,1,1
+access_obs_inventory_item_user,obs.inventory.item user,model_obs_inventory_item,base.group_user,1,1,1,1
